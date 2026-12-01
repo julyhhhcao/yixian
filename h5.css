@@ -1,0 +1,103 @@
+﻿/* 一线 · H5 样式 —— 改颜色改字号都在这里 */
+:root{
+  --bg:#0A0A0C; --cream:#F2E8D5; --gold:#C9A227; --red:#8C1D18;
+  --dim:rgba(242,232,213,.52);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--cream);
+  font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* 顶部进度 + 卡片计数 */
+#prog{position:fixed;left:0;top:0;height:2px;width:0;background:var(--gold);z-index:60}
+#badge{position:fixed;right:14px;top:14px;z-index:60;font-size:11px;letter-spacing:.2em;
+  color:rgba(242,232,213,.55);background:rgba(0,0,0,.35);padding:5px 10px;
+  border:1px solid rgba(242,232,213,.14);font-family:sans-serif;
+  opacity:0;transition:opacity .4s}
+#badge b{color:var(--gold);font-weight:400}
+
+/* 首屏 */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:56px 22px 40px;max-width:680px;margin:0 auto}
+#hero .t{font-size:clamp(40px,13vw,64px);letter-spacing:.3em;text-indent:.3em;color:#E8DCC2}
+#hero .n{margin-top:18px;font-size:clamp(17px,4.6vw,22px);letter-spacing:.28em;text-indent:.28em}
+#hero .y{margin-top:10px;font-size:12.5px;letter-spacing:.22em;color:var(--dim)}
+#hero .r{margin-top:6px;font-size:13px;letter-spacing:.2em;color:rgba(201,162,39,.9)}
+#hero .note{margin-top:26px;font-size:11.5px;line-height:2;letter-spacing:.08em;
+  color:rgba(242,232,213,.34);max-width:300px;white-space:pre-line}
+#play{margin-top:22px;display:flex;align-items:center;gap:10px;color:var(--gold);
+  font-size:13px;letter-spacing:.3em;border:1px solid rgba(201,162,39,.45);
+  padding:11px 20px;background:none;cursor:pointer;font-family:inherit}
+#play .dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+
+#player{width:100%;display:none}
+#player.on{display:block}
+#player video{width:100%;display:block;background:#000}
+#player .cap{font-size:11px;letter-spacing:.16em;color:rgba(242,232,213,.32);
+  margin-top:10px;text-align:center;line-height:1.9}
+
+.hint{margin-top:40px;font-size:11px;letter-spacing:.3em;color:rgba(242,232,213,.28);
+  animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0);opacity:.28}50%{transform:translateY(7px);opacity:.6}}
+
+/* 叙事段 */
+.sec{position:relative;min-height:92vh;display:flex;flex-direction:column;
+  justify-content:center;padding:60px 22px 60px 52px;max-width:680px;margin:0 auto}
+.rail{position:absolute;left:22px;top:0;width:1px;height:100%;
+  background:linear-gradient(to bottom,transparent,rgba(201,162,39,.55) 12%,
+    rgba(201,162,39,.55) 88%,transparent);
+  transform:scaleY(0);transform-origin:top;
+  transition:transform 1.2s cubic-bezier(.22,.7,.2,1)}
+.sec.on .rail{transform:scaleY(1)}
+
+.knot{position:absolute;left:16px;top:calc(50% - 20px);width:13px;height:13px;
+  border-radius:50%;border:1.5px solid var(--gold);background:var(--bg);
+  opacity:0;transform:scale(.4);transition:opacity .6s .9s,transform .6s .9s}
+.sec.on .knot{opacity:1;transform:scale(1)}
+.knot.fill{background:var(--gold)}
+
+.sec .yr{font-size:12px;letter-spacing:.34em;color:var(--gold);margin-bottom:14px}
+.sec h2{font-size:clamp(23px,6vw,31px);font-weight:400;letter-spacing:.1em;
+  margin:0 0 20px;line-height:1.5}
+.sec p{font-size:15px;line-height:2.05;color:rgba(242,232,213,.72);margin:0 0 16px;
+  letter-spacing:.03em;text-align:justify}
+.sec .q{margin-top:22px;font-size:15.5px;letter-spacing:.08em;color:var(--gold);line-height:1.9}
+.sec .src{margin-top:14px;font-size:10.5px;letter-spacing:.1em;color:rgba(242,232,213,.26)}
+
+/* 线的两种状态 */
+.sec.break .rail{background:linear-gradient(to bottom,transparent,
+  rgba(201,162,39,.55) 12%,rgba(201,162,39,.55) 46%,transparent 46%,
+  transparent 56%,rgba(201,162,39,.55) 56%,rgba(201,162,39,.55) 88%,transparent)}
+.sec.scatter .rail{width:26px;left:10px;
+  background:repeating-linear-gradient(to right,rgba(201,162,39,.5) 0 1px,transparent 1px 8px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 72%,transparent);
+          mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 72%,transparent)}
+
+/* 结尾 */
+#end{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:70px 22px;max-width:680px;margin:0 auto}
+#end .k1{font-size:clamp(20px,5.4vw,27px);letter-spacing:.2em;line-height:2;color:var(--gold)}
+#end .k2{font-size:clamp(20px,5.4vw,27px);letter-spacing:.2em;line-height:2;margin-top:8px;
+  color:rgba(242,232,213,.62)}
+#net{width:min(320px,78vw);margin:38px auto 8px;display:block}
+#net path,#net line{stroke:rgba(201,162,39,.6);stroke-width:1;fill:none;
+  stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2s .2s}
+#end.on #net path,#end.on #net line{stroke-dashoffset:0}
+#end circle{fill:var(--gold);opacity:0;transition:opacity .5s 1.6s}
+#end.on circle{opacity:1}
+
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+  width:min(420px,92vw);margin-top:26px}
+.card{border:1px solid rgba(242,232,213,.16);padding:12px 4px;opacity:0;
+  transform:translateY(10px);transition:opacity .6s,transform .6s}
+#end.on .card{opacity:1;transform:none}
+#end.on .card:nth-child(2){transition-delay:.12s}
+#end.on .card:nth-child(3){transition-delay:.24s}
+#end.on .card:nth-child(4){transition-delay:.36s}
+#end.on .card:nth-child(5){transition-delay:.48s}
+.card .z{font-size:14px;color:var(--gold);letter-spacing:.1em}
+.card .n{font-size:9.5px;color:rgba(242,232,213,.4);letter-spacing:.06em;margin-top:5px}
+
+#end .tip{margin-top:30px;font-size:11px;letter-spacing:.18em;color:rgba(242,232,213,.3);
+  line-height:2.1;white-space:pre-line}
+#end .by{margin-top:22px;font-size:10.5px;letter-spacing:.14em;color:rgba(242,232,213,.22)}
